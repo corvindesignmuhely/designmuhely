@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html class="dark" lang="hu">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    
+    <!-- Tailwind CSS és Betűtípusok betöltése -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@700;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Színek és betűtípusok beállításai (Ugyanaz, mint a főoldalon) -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#393939", "surface-container-high": "#2a2a2a", "secondary": "#c6c6c7",
+                        "outline-variant": "#3b4b37", "background": "#131313", "on-primary-container": "#007117",
+                        "on-surface-variant": "#b9ccb2", "inverse-on-surface": "#313030", "primary-fixed-dim": "#00e639",
+                        "tertiary-fixed": "#e2e2e2", "surface-container-low": "#1c1b1b", "primary": "#ebffe2",
+                        "surface-container-highest": "#353535", "on-error": "#690005", "on-secondary": "#2f3131",
+                        "surface-tint": "#00e639", "error-container": "#93000a", "on-primary-fixed-variant": "#00530e",
+                        "inverse-primary": "#006e16", "error": "#ffb4ab", "on-primary": "#003907",
+                        "secondary-container": "#454747", "on-tertiary-fixed": "#1b1b1b", "primary-container": "#00ff41",
+                        "surface-container-lowest": "#0e0e0e", "inverse-surface": "#e5e2e1", "surface-dim": "#131313",
+                        "secondary-fixed": "#e2e2e2", "tertiary-fixed-dim": "#c6c6c6", "on-background": "#e5e2e1",
+                        "on-secondary-container": "#b4b5b5", "secondary-fixed-dim": "#c6c6c7", "on-secondary-fixed": "#1a1c1c",
+                        "surface-variant": "#353535", "on-error-container": "#ffdad6", "primary-fixed": "#72ff70",
+                        "on-tertiary": "#303030", "on-tertiary-container": "#606060", "tertiary": "#f9f9f9",
+                        "outline": "#84967e", "on-surface": "#e5e2e1", "surface": "#131313",
+                        "surface-container": "#20201f", "on-secondary-fixed-variant": "#454747",
+                        "tertiary-container": "#dcdcdc", "on-tertiary-fixed-variant": "#474747", "on-primary-fixed": "#002203"
+                    },
+                    "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                    "spacing": { "border-width": "2px", "grid-cols": "12", "gutter": "0px", "margin": "40px", "unit": "4px" },
+                    "fontFamily": {
+                        "body-md": ["Space Grotesk"], "mono-label": ["Space Grotesk"], "body-lg": ["Space Grotesk"],
+                        "display-xl": ["Epilogue"], "headline-lg": ["Epilogue"], "headline-md": ["Epilogue"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "160%", "fontWeight": "400"}],
+                        "mono-label": ["14px", {"lineHeight": "100%", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "160%", "fontWeight": "400"}],
+                        "display-xl": ["120px", {"lineHeight": "100%", "letterSpacing": "-0.04em", "fontWeight": "900"}],
+                        "headline-lg": ["72px", {"lineHeight": "110%", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "headline-md": ["48px", {"lineHeight": "120%", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .scanline {
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 230, 57, 0.05) 50%);
+            background-size: 100% 4px; pointer-events: none;
+        }
+        body { min-height: max(884px, 100dvh); }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed-dim selection:text-on-primary-fixed">
+    
+    <!-- Ez a képernyőn lévő "csíkozott" effekt -->
+    <div class="fixed inset-0 scanline z-50"></div>
+
+    <!-- FELSŐ MENÜ SÁV (HEADER) -->
+    <header class="fixed top-0 left-0 w-full z-40 bg-background border-b-4 border-on-background">
+        <div class="flex justify-between items-center w-full px-margin py-4 border-x-border-width border-outline-variant">
+            
+            <!-- LOGÓ -->
+            <div class="font-headline-md text-headline-md font-black text-on-background uppercase tracking-tighter">
+                RAW.STUDIO
+            </div>
+
+            <div class="flex items-center gap-6">
+                <!-- FELSŐ MENÜPONTOK (A 'STUDIO' lett kiemelve, mert ez a rólam oldal) -->
+                <nav class="hidden md:flex gap-8">
+                    <a href="index.html" class="font-mono-label text-mono-label text-on-background uppercase hover:bg-primary-fixed-dim hover:text-on-primary-fixed transition-none px-2">RÓLAM</a>
+                    <a href="#" class="font-mono-label text-mono-label text-on-background uppercase hover:bg-primary-fixed-dim hover:text-on-primary-fixed transition-none px-2">MUNKÁIM</a>
+                    <a href="#" class="font-mono-label text-mono-label text-primary-fixed-dim uppercase">STUDIO</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <span class="material-symbols-outlined text-primary-fixed-dim" data-icon="terminal">terminal</span>
+                    <span class="material-symbols-outlined text-on-background" data-icon="menu">menu</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- FŐ TARTALOM -->
+    <main class="pt-24 pb-32">
+        
+        <!-- FŐCÍM RÉSZ -->
+        <div class="px-margin mb-12">
+            <!-- Rendszer státusz -->
+            <div class="inline-block bg-primary-fixed-dim text-on-primary-fixed px-4 py-2 font-mono-label text-mono-label mb-4">
+                OPERATOR_STATUS: ONLINE
+            </div>
+            
+            <h1 class="font-display-xl text-display-xl uppercase max-w-4xl break-words">
+                ABOUT_ME
+            </h1>
+        </div>
+
+        <!-- RÓLAM TARTALOM SZEKCIÓ -->
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-0 border-y-4 border-on-background">
+            
+            <!-- Oldalsó kis szöveg -->
+            <div class="md:col-span-1 border-r-4 border-on-background hidden md:flex items-center justify-center py-12 bg-surface-container-lowest">
+                <span class="font-mono-label text-mono-label rotate-90 whitespace-nowrap text-on-surface-variant">SCROLL_FOR_DATA</span>
+            </div>
+
+            <!-- Fő információs grid -->
+            <div class="md:col-span-11 grid grid-cols-1 lg:grid-cols-2 divide-y-4 lg:divide-y-0 lg:divide-x-4 divide-on-background">
+                
+                <!-- BAL OLDAL: Profilkép és azonosító -->
+                <article class="p-8 flex flex-col justify-between group">
+                    <div>
+                        <p class="font-mono-label text-mono-label text-primary-fixed-dim mb-4 tracking-widest">// TARGET_IDENTIFIED</p>
+                        <h2 class="font-headline-lg text-headline-lg uppercase mb-8">NEM VAGYOK GÉP.<br>DE ÉRTEM ŐKET.</h2>
+                        
+                        <p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
+                            Digitális tervezőként és fejlesztőként a kód és a vizuális esztétika metszéspontjában dolgozom. Célom nem csupán weboldalak létrehozása, hanem digitális élmények és architektúrák építése.
+                        </p>
+                        <p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
+                            Minden egyes pixel, grid és animáció mögött tudatos rendszer húzódik meg. Hiszek a nyers, funkcionális designban, ahol a forma szigorúan követi a funkciót.
+                        </p>
+                    </div>
+
+                    <!-- Profil kép brutalista effekttel -->
+                    <div class="relative overflow-hidden aspect-square border-4 border-on-background w-full max-w-md mt-auto">
+                        <!-- Profilkép helye -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=1600&auto=format&fit=crop" 
+                            class="w-full h-full object-cover filter grayscale contrast-150 brightness-75 group-hover:grayscale-0 group-hover:brightness-100 group-hover:scale-105 transition-all duration-500" 
+                            alt=""
+                            onerror="this.src='https://via.placeholder.com/600x600/131313/00e639?text=OPERATOR_IMAGE_NOT_FOUND'"
+                        />
+                        <div class="absolute bottom-0 left-0 bg-on-background text-background font-mono-label text-mono-label px-4 py-2 uppercase">
+                            IMG_SRC: RAW_DATA
+                        </div>
+                    </div>
+                </article>
+
+                <!-- JOBB OLDAL: Képességek és adatok -->
+                <article class="p-8 flex flex-col">
+                    <p class="font-mono-label text-mono-label text-primary-fixed-dim mb-4 tracking-widest">// TECHNICAL_PARAMETERS</p>
+                    
+                    <div class="space-y-12">
+                        <!-- Paraméter 1 -->
+                        <div>
+                            <h3 class="font-headline-md text-3xl uppercase mb-4">CORE_STACK</h3>
+                            <div class="flex flex-wrap gap-3">
+                                <span class="border-2 border-on-background px-4 py-2 font-mono-label uppercase hover:bg-primary-fixed-dim hover:text-on-primary-fixed transition-none cursor-crosshair">HTML/CSS</span>
+                                <span class="border-2 border-on-background px-4 py-2 font-mono-label uppercase hover:bg-primary-fixed-dim hover:text-on-primary-fixed transition-none cursor-crosshair">JavaScript (ES6+)</span>
+                                <span class="border-2 border-on-background px-4 py-2 font-mono-label uppercase hover:bg-primary-fixed-dim hover:text-on-primary-fixed transition-none cursor-crosshair">React / Next.js</span>
+                                <span class="border-2 border-on-background px-4 py-2 font-mono-label uppercase hover:bg-primary-fixed-dim hover:text-on-primary-fixed transition-none cursor-crosshair">Tailwind CSS</span>
+                            </div>
+                        </div>
+
+                        <!-- Paraméter 2 -->
+                        <div>
+                            <h3 class="font-headline-md text-3xl uppercase mb-4">DESIGN_SYSTEMS</h3>
+                            <div class="flex flex-wrap gap-3">
+                                <span class="border-2 border-on-background px-4 py-2 font-mono-label uppercase hover:bg-primary-fixed-dim hover:text-on-primary-fixed transition-none cursor-crosshair">Figma</span>
+                                <span class="border-2 border-on-background px-4 py-2 font-mono-label uppercase hover:bg-primary-fixed-dim hover:text-on-primary-fixed transition-none cursor-crosshair">UI/UX Architektúra</span>
+                                <span class="border-2 border-on-background px-4 py-2 font-mono-label uppercase hover:bg-primary-fixed-dim hover:text-on-primary-fixed transition-none cursor-crosshair">Prototyping</span>
+                            </div>
+                        </div>
+
+                        <!-- Tapasztalat Timeline -->
+                        <div class="mt-12 pt-12 border-t-4 border-outline-variant">
+                            <h3 class="font-headline-md text-3xl uppercase mb-6 text-on-surface-variant">ARCHIVED_LOGS</h3>
+                            <ul class="space-y-6 border-l-2 border-primary-fixed-dim pl-6">
+                                <li class="relative">
+                                    <div class="absolute -left-[31px] top-1 w-4 h-4 bg-background border-2 border-primary-fixed-dim"></div>
+                                    <p class="font-mono-label text-primary-fixed-dim mb-1">2022 - JELENLEG</p>
+                                    <h4 class="font-bold text-xl uppercase mb-2">Senior Frontend Operátor</h4>
+                                    <p class="font-body-md text-on-surface-variant">Komplex webes alkalmazások fejlesztése, decentralizált rendszerek vizuális rétegének megtervezése.</p>
+                                </li>
+                                <li class="relative">
+                                    <div class="absolute -left-[31px] top-1 w-4 h-4 bg-background border-2 border-primary-fixed-dim"></div>
+                                    <p class="font-mono-label text-primary-fixed-dim mb-1">2019 - 2022</p>
+                                    <h4 class="font-bold text-xl uppercase mb-2">UI/UX Designer & Fejlesztő</h4>
+                                    <p class="font-body-md text-on-surface-variant">Vállalati arculatok és design rendszerek építése a nulláról az implementációig.</p>
+                                </li>
+                                <li class="relative">
+                                    <div class="absolute -left-[31px] top-1 w-4 h-4 bg-background border-2 border-primary-fixed-dim"></div>
+                                    <p class="font-mono-label text-primary-fixed-dim mb-1">2017 - 2019</p>
+                                    <h4 class="font-bold text-xl uppercase mb-2">Digitális Rendszerépítő (Szabadúszó)</h4>
+                                    <p class="font-body-md text-on-surface-variant">Kisebb ügynökségi projektek, kreatív kódolás és koncepcionális vizuális kísérletek.</p>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="mt-8 pt-8">
+                            <button class="w-full bg-primary-fixed-dim text-on-primary-fixed font-mono-label text-mono-label px-6 py-4 border-2 border-primary-fixed-dim hover:bg-background hover:text-primary-fixed-dim transition-none uppercase flex justify-between items-center group">
+                                <span>KAPCSOLAT_FELVÉTELE</span>
+                                <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- LÁBLÉC (FOOTER) - Ugyanaz mint a főoldalon -->
+    <footer class="w-full border-t-2 border-outline-variant mb-16 bg-surface-container-lowest">
+        <div class="flex flex-col md:flex-row justify-between items-center px-margin py-8 gap-4">
+            <div class="font-mono-label text-on-background text-mono-label uppercase tracking-widest">
+                ©2024 SYSTEM_ERR
+            </div>
+            <div class="flex gap-8">
+                <a href="#" class="font-mono-label text-mono-label uppercase text-on-surface-variant hover:text-primary-fixed-dim transition-none">PRIVACY</a>
+                <a href="#" class="font-mono-label text-mono-label uppercase text-on-surface-variant hover:text-primary-fixed-dim transition-none">LOGS</a>
+                <a href="#" class="font-mono-label text-mono-label uppercase text-on-surface-variant hover:text-primary-fixed-dim transition-none">SOURCE</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ALSÓ MOBIL MENÜSÁV (IKONOKKAL) - A profil ikon lett aktív -->
+    <nav class="fixed bottom-0 left-0 w-full flex justify-between items-stretch z-50 bg-background border-t-4 border-on-background grid grid-cols-4 divide-x-2 divide-on-background">
+        <!-- Kezdőlap (már nem aktív) -->
+        <a href="index.html" class="text-on-background flex items-center justify-center py-4 hover:bg-primary-fixed-dim hover:text-on-primary-fixed active:scale-95 transition-none cursor-pointer">
+            <span class="material-symbols-outlined" data-icon="home">home</span>
+        </a>
+        <div class="text-on-background flex items-center justify-center py-4 hover:bg-primary-fixed-dim hover:text-on-primary-fixed active:scale-95 transition-none cursor-pointer">
+            <span class="material-symbols-outlined" data-icon="search">search</span>
+        </div>
+        <div class="text-on-background flex items-center justify-center py-4 hover:bg-primary-fixed-dim hover:text-on-primary-fixed active:scale-95 transition-none cursor-pointer">
+            <span class="material-symbols-outlined" data-icon="archive">archive</span>
+        </div>
+        <!-- Profil (Most ez az aktív) -->
+        <div class="bg-primary-fixed-dim text-on-primary-fixed flex items-center justify-center py-4 active:scale-95 transition-none cursor-pointer">
+            <span class="material-symbols-outlined" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+        </div>
+    </nav>
+
+</body>
+</html>
